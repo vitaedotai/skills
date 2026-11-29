@@ -1,8 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
-Moved active distribution and future maintenance to the unified Vitae plugin in vitaedotai/agent. Retained the original nine-skill snapshot for reference. Corrected invitation guidance to inspect live send and booking tools rather than claiming they are absent.
+This repository is again the source of the recruiter skills and the guide to using them with Vitae; `vitaedotai/agent` is only the marketplace listing package.
+
+- Added `job-ad-anonymity` and refreshed all ten skills from the unified plugin's 0.3.0 content, including the corrected invitation guidance that inspects live send and booking tools.
+- Aligned the catalog, all three plugin manifests, the Claude marketplace file and every skill at 0.3.0.
+- Rewrote the README, AGENTS.md, CONTRIBUTING.md and authoring guide for the new role, and removed `CLAUDE.md` in favour of `AGENTS.md`.
 
 ## 0.1.0
 

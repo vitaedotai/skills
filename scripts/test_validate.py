@@ -27,7 +27,7 @@ class ValidationTests(unittest.TestCase):
         self.assertTrue(any('individual skill' in error for error in validate(self.root)))
     def test_invalid_metadata(self):
         path=self.root/'candidate-outreach/SKILL.md'
-        path.write_text(path.read_text().replace('version: "0.1.0"','version: 12'))
+        path.write_text(path.read_text().replace('version: "0.3.0"','version: 12'))
         self.assertTrue(any('strings' in error for error in validate(self.root)))
 
     def test_plugin_cannot_omit_catalog_skill(self):
