@@ -1,7 +1,7 @@
 {
   "name": "vitae-recruiting-skills",
-  "version": "0.1.0",
-  "description": "Nine recruiting workflows for intake, sourcing, screening, outreach, interviews, and candidate presentations.",
+  "version": "0.3.0",
+  "description": "Ten recruiting workflows for intake, job-ad anonymity, sourcing, screening, outreach, interviews, and candidate presentations.",
   "author": {
     "name": "Vitae.ai",
     "url": "https://vitae.ai"
@@ -18,6 +18,7 @@
   ],
   "skills": [
     "./job-intake",
+    "./job-ad-anonymity",
     "./hiring-scorecard",
     "./sourcing-strategy",
     "./candidate-screening",
@@ -30,7 +31,7 @@
   "interface": {
     "displayName": "Vitae Recruiter",
     "shortDescription": "Recruiting workflows",
-    "longDescription": "Prepare job briefs, hiring scorecards, sourcing plans, evidence-based screening notes, outreach drafts, interview invitations and kits, and candidate presentations. Nine workflows support recruiter review using supplied context. They do not make automatic hiring decisions, send messages, book interviews, or configure a Vitae connection. Install the separate Vitae connector plugin to work with authorized Vitae records.",
+    "longDescription": "Prepare job briefs, job-ad anonymity checks, hiring scorecards, sourcing plans, evidence-based screening notes, outreach drafts, interview invitations and kits, and candidate presentations. Ten workflows support recruiter review using supplied context. They do not make automatic hiring decisions, send messages, book interviews, or configure a Vitae connection. Install the separate Vitae connector plugin to work with authorized Vitae records.",
     "developerName": "Vitae.ai",
     "category": "Productivity",
     "capabilities": [

@@ -1,8 +1,8 @@
-# Contributions moved
+# Contributing
 
-Submit new workflows, fixes and release changes to [vitaedotai/agent](https://github.com/vitaedotai/agent). Follow its [authoring guide](https://github.com/vitaedotai/agent/blob/main/docs/recruiter-authoring.md) and [verification instructions](https://github.com/vitaedotai/agent/blob/main/CONTRIBUTING.md).
+New workflows, fixes and releases for the recruiter skills belong in this repository. Read the [authoring guide](docs/authoring.md) first. The connector, the `vitae` operating skill and marketplace manifests live in [vitaedotai/agent](https://github.com/vitaedotai/agent).
 
-The retained 0.1.0 snapshot can be checked on the authorized verification host with:
+Check a change before opening a pull request:
 
 ```bash
 python3 -m venv .venv
@@ -11,4 +11,4 @@ python3 -m venv .venv
 .venv/bin/python -m unittest discover -s scripts -p 'test_*.py'
 ```
 
-Do not create a second active plugin release here. The current portable upload ZIP is built in the unified agent repository.
+Keep examples fictional. Never include candidate data, credentials or customer information. Add a behavioral case to `evals/cases.md` when a change fixes a new failure mode.

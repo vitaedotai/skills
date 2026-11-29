@@ -5,15 +5,15 @@
     "url": "https://github.com/vitaedotai"
   },
   "metadata": {
-    "description": "Nine recruiting workflows for intake, sourcing, screening, outreach, interviews, and candidate presentations.",
-    "version": "0.1.0"
+    "description": "Ten recruiting workflows for intake, job-ad anonymity, sourcing, screening, outreach, interviews, and candidate presentations.",
+    "version": "0.3.0"
   },
   "plugins": [
     {
       "name": "vitae-recruiting-skills",
       "source": "./",
-      "description": "Nine recruiting workflows for intake, sourcing, screening, outreach, interviews, and candidate presentations.",
-      "version": "0.1.0"
+      "description": "Ten recruiting workflows for intake, job-ad anonymity, sourcing, screening, outreach, interviews, and candidate presentations.",
+      "version": "0.3.0"
     }
   ]
 }
