@@ -39,12 +39,18 @@ def validate_plugins(root,catalog):
         target=(root/path).resolve()
         if not path.startswith('./') or not target.is_relative_to(root.resolve()) or not target.is_file():
             errors.append(f'Codex {key}: invalid asset path')
+    cursor_logo=json.loads((root/'.cursor-plugin/plugin.json').read_text()).get('logo','')
+    cursor_target=(root/cursor_logo).resolve() if cursor_logo else None
+    if not cursor_logo or Path(cursor_logo).is_absolute() or not cursor_target.is_relative_to(root.resolve()) or not cursor_target.is_file():
+        errors.append('Cursor logo: invalid asset path')
     return errors
 
 def validate(root=ROOT):
     errors=[]
     try:
         catalog=json.loads((root/'catalog.json').read_text())
+        if not re.fullmatch(r'\d+\.\d+\.\d+',str(catalog.get('version',''))):
+            errors.append('invalid catalog release version')
         entries=catalog['skills']
         names=[entry['name'] for entry in entries]
         if not names or len(names)!=len(set(names)):

@@ -3,13 +3,16 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
+from zipfile import ZipFile
 from validate import validate, ROOT
+from package import package
 
 class ValidationTests(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory()
         self.root=Path(self.temp.name)/'package'
-        shutil.copytree(ROOT,self.root,ignore=shutil.ignore_patterns('.git','.venv','node_modules','.worktrees','.tmp','__pycache__'))
+        shutil.copytree(ROOT,self.root,ignore=shutil.ignore_patterns('.git','.venv','node_modules','.worktrees','.tmp','__pycache__','build'))
     def tearDown(self):
         self.temp.cleanup()
     def test_valid_package(self):
@@ -50,6 +53,28 @@ class ValidationTests(unittest.TestCase):
         manifest['plugins'][0]['policy']['authentication']='ON_INSTALL'
         path.write_text(json.dumps(manifest))
         self.assertTrue(any('policy drift' in error for error in validate(self.root)))
+
+    def test_invalid_catalog_version(self):
+        path=self.root/'catalog.json'
+        data=json.loads(path.read_text()); data['version']='next'
+        path.write_text(json.dumps(data))
+        self.assertTrue(any('release version' in error for error in validate(self.root)))
+
+    def test_cursor_logo_must_exist(self):
+        path=self.root/'.cursor-plugin/plugin.json'
+        data=json.loads(path.read_text()); data['logo']='assets/missing.png'
+        path.write_text(json.dumps(data))
+        self.assertTrue(any('Cursor logo' in error for error in validate(self.root)))
+
+    def test_package_builds_zip_with_all_skills_and_no_scripts(self):
+        tracked=[str(p.relative_to(self.root)) for p in self.root.rglob('*') if p.is_file()]
+        with patch('package.subprocess.check_output',return_value='\0'.join(tracked)):
+            output=package(self.root)
+        with ZipFile(output) as archive:
+            names=archive.namelist()
+            self.assertIn('.codex-plugin/plugin.json',names)
+            self.assertEqual(sum(name.endswith('/SKILL.md') for name in names),10)
+            self.assertFalse(any(name.startswith('scripts/') for name in names))
 
 if __name__=="__main__":
     unittest.main()
