@@ -1,6 +1,6 @@
 # Maintaining the Vitae recruiting skills
 
-This public repository is the source of the ten recruiter skills and the guide to using them with Vitae. `vitaedotai/agent` is only the listing package for the Claude and OpenAI marketplaces: the hosted connector, one `vitae` operating skill and client manifests. Make recruiting workflow changes here, never in the agent repository.
+This public repository is the source of the ten recruiter skills and the guide to using them with Vitae. `vitaedotai/agent` is only the listing package for Claude, OpenAI and the other supported clients: the hosted connector, one `vitae` operating skill and client manifests. Make recruiting workflow changes here, never in the agent repository.
 
 Keep each skill folder readable and self-contained, with local resources inside it so individual installation works. Changes must preserve catalog and manifest parity, fictional examples, user authorization, live-tool checks and human hiring decisions. Keep customer data, credentials and product implementation out of this repository.
 
