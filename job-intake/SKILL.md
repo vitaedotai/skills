@@ -3,7 +3,7 @@ name: job-intake
 description: "Turn a recruiting vacancy or hiring-manager conversation into an agreed job brief, with requirements, constraints, and open questions."
 license: MIT
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Job intake
@@ -37,7 +37,7 @@ Draft outcome: “Within six months, reduce recurring production incidents and o
 
 ## With Vitae
 
-If connected, use live `list_jobs`/`get_job` and `list_clients`/`get_client` tools to identify the records. Never guess IDs. Prepare the brief before requesting a `create_job_draft` or update. Missing required API fields remain questions. Respect server approval responses and read back successful changes. Otherwise return a document the recruiter can enter in Vitae.
+If connected, use the live `get_jobs` tool (actions `list_jobs` and `get_job`) and the `get_crm` tool (actions `list_clients` and `get_client`) to identify the records; each takes `action` and `input`. Never guess IDs. Prepare the brief before requesting a `manage_jobs` call with action `create_job_draft` or `update_job`. Missing required API fields remain questions. Respect server approval responses and read back successful changes. Otherwise return a document the recruiter can enter in Vitae.
 
 ## Completion and handoff
 

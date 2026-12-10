@@ -3,7 +3,7 @@ name: job-ad-anonymity
 description: "Check a job advert before it is published or sent to job boards for client names, people, contact details and internal notes, then suggest anonymised wording."
 license: MIT
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Job ad anonymity
@@ -41,7 +41,7 @@ Fictional internal text: "Sales Negotiator for Harbour Lane Estates. Sam Okafor 
 
 ## With Vitae
 
-If connected, use `get_job` for the advert fields and `get_client` or `list_clients` for the client name and contacts. Never guess IDs. Read the advert fields, not only a title returned by a list. Reads need no approval. Preparing the check and the rewrite is drafting. Only call `update_job` after the user has asked for the change, with the exact fields; treat an approval response as pending, not done, and read the job back afterwards. Do not publish a job or send it to a job board unless the user asked for that action and a verified tool exists. If no tool can do it, hand the recruiter the clean text and the exact fields to replace in Vitae.
+If connected, use `get_jobs` with action `get_job` for the advert fields and `get_crm` with action `get_client` or `list_clients` for the client name and contacts. Never guess IDs. Read the advert fields, not only a title returned by a list. Reads need no approval. Preparing the check and the rewrite is drafting. Only call `manage_jobs` with action `update_job` after the user has asked for the change, with the exact fields; treat an approval response as pending, not done, and read the job back afterwards. Do not publish a job or send it to a job board unless the user asked for that action and a verified tool exists. If no tool can do it, hand the recruiter the clean text and the exact fields to replace in Vitae.
 
 ## Completion and handoff
 
