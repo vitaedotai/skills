@@ -3,7 +3,7 @@ name: sourcing-strategy
 description: "Translate an agreed hiring brief into candidate search hypotheses, search queries, channels, and a measurable sourcing plan."
 license: MIT
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Sourcing strategy
@@ -31,7 +31,7 @@ For a backend reliability role, test “backend engineer,” “platform enginee
 
 ## With Vitae
 
-Use `search_ats_candidates` for existing records if it appears in the live connector. External sourcing tools may be unavailable even when a description mentions them. If absent, return the search plan for Vitae's Sourcing surface. Never substitute broad ATS search for an external search and claim new prospects were found. Ask before exceeding an authorized search or enrichment budget.
+Use `get_candidates` with action `search_ats_candidates` for existing records if it appears in the live connector. External sourcing tools may be unavailable even when a description mentions them. If absent, return the search plan for Vitae's Sourcing surface. Never substitute broad ATS search for an external search and claim new prospects were found. Ask before exceeding an authorized search or enrichment budget.
 
 ## Completion and handoff
 

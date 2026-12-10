@@ -3,7 +3,7 @@ name: candidate-screening
 description: "Compare candidate evidence with an agreed role scorecard, identify missing information, and prepare a recruiter review without making automatic hiring decisions."
 license: MIT
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Candidate screening
@@ -35,7 +35,7 @@ Could another reviewer trace every conclusion to a source? Did missing informati
 
 ## With Vitae
 
-Use live `search_ats_candidates`, `get_candidate`, and `get_candidate_resume` after selecting the correct record. Read the job through `get_job`. A recruiter-approved stage change is a separate action with a verified application identifier and the server's approval boundary. Do not move stages as a side effect of writing this report.
+Use the live `get_candidates` tool with action `search_ats_candidates`, `get_candidate`, or `get_candidate_resume` (the operation goes in `action`, its fields in `input`) after selecting the correct record. Read the job with `get_jobs` and action `get_job`. A recruiter-approved stage change is a separate action with a verified application identifier and the server's approval boundary. Do not move stages as a side effect of writing this report.
 
 ## Completion and handoff
 
