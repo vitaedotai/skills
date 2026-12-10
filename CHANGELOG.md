@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+
+- Updated the tool references in `job-intake`, `job-ad-anonymity`, `sourcing-strategy`, `candidate-screening` and `interview-invitation` to the hosted connector's current catalog, where each task tool takes an `action` and its `input` (for example `get_jobs` with `action` `get_job`, `get_crm` with `action` `get_client`).
+- Aligned the catalog, the plugin manifests, the Claude marketplace file and every skill at 0.3.1.
+
 ## 0.3.0
 
 This repository is again the source of the recruiter skills and the guide to using them with Vitae; `vitaedotai/agent` is only the marketplace listing package.

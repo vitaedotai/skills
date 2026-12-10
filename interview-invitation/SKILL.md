@@ -3,7 +3,7 @@ name: interview-invitation
 description: "Draft a clear interview invitation or rescheduling message with confirmed stage, time zone, duration, format, participants, and preparation."
 license: MIT
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Interview invitation
@@ -42,7 +42,7 @@ Use the actual supplied scheduling link in the final message. This example does 
 
 ## With Vitae
 
-Read the candidate and job with available tools. Inspect the live catalog for booking and email tools. Use them only for the specific action authorized by the user, with confirmed logistics and Vitae's approval requirements. If the action is unavailable, return the invitation and a precise handoff for the recruiter to send or book in Vitae. Never invent a meeting URL or claim an event exists.
+Read the candidate and job with available tools. Inspect the live catalog (`help` with a query such as interview or email) for booking and email tools. Use them only for the specific action authorized by the user, with confirmed logistics and Vitae's approval requirements. If the action is unavailable, return the invitation and a precise handoff for the recruiter to send or book in Vitae. Never invent a meeting URL or claim an event exists.
 
 ## Completion and handoff
 
