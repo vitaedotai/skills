@@ -10,8 +10,4 @@ Keep each skill folder readable and self-contained, with local resources inside 
 - Open a pull request for every change; do not push to `main`.
 - Do not add a connector, hooks or apps to the plugin manifests here. The hosted connector lives in `vitaedotai/agent`.
 
-## Claude model routing
-
-- Standard implementation: Claude Sonnet 5.5.
-- Big implementation (large or cross-cutting changes) and planning: Claude Opus 5.5 or newer.
-- Audits, major or minor: the latest Claude Fable (5.2 today). Fable never implements or edits code.
+Model routing follows the agent's global configuration.
